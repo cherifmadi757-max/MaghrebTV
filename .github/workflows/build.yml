@@ -12,7 +12,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: unzip MaghrebTV.zip
+      - run: unzip "$(ls -S *.zip | head -n 1)"
       - run: sed -i 's/قنواتي/شريف تي في/' MaghrebTV/app/src/main/AndroidManifest.xml
       - run: gradle assembleDebug
         working-directory: MaghrebTV
